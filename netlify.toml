@@ -1,3 +1,8 @@
 [build]
   command = "npm run build"
   publish = ".next"
+
+# Serves the Next.js output. Declared explicitly because Netlify's automatic
+# setup did not add it to this project's Git builds, which left every page 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
