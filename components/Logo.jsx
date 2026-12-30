@@ -1,5 +1,5 @@
 /* Lotus drawn as steel: a portal frame at the centre, two sheet petals each side. */
-export function Mark({ size = 44, color = 'var(--red)', cut = 'transparent' }) {
+export function Mark({ size = 44, color = 'var(--sun)' }) {
   return (
     <svg width={size} height={size * 0.75} viewBox="0 0 64 48" aria-hidden="true">
       <path fill={color} d="M32 1 43 13v27h-6V20l-5-5.500L27 20v20h-6V13Z" />
@@ -9,10 +9,10 @@ export function Mark({ size = 44, color = 'var(--red)', cut = 'transparent' }) {
     </svg>
   );
 }
-export default function Logo({ light }) {
+export default function Logo() {
   return (
     <span className="logo">
-      <Mark color={light ? '#fff' : undefined} />
+      <Mark />
       <span><b>Kamla Shree</b><span>Build</span></span>
     </span>
   );

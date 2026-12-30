@@ -17,15 +17,19 @@ const nav = [
 export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [top, setTop] = useState(true);
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => {
+    const scroll = () => setTop(scrollY < 40);
+    scroll();
     const esc = (e) => { if (e.key === 'Escape') { setOpen(false); document.activeElement?.blur(); } };
     addEventListener('keydown', esc);
-    return () => removeEventListener('keydown', esc);
+    addEventListener('scroll', scroll, { passive: true });
+    return () => { removeEventListener('keydown', esc); removeEventListener('scroll', scroll); };
   }, []);
   const on = (n) => path.startsWith(n.href) || n.sub?.some(([h]) => h === path);
   return (
-    <header className="head">
+    <header className={top ? 'head top' : 'head'}>
       <div className="wrap head-row">
         <Link href="/" aria-label="Kamla Shree Build, home"><Logo /></Link>
         <button className="burger" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>

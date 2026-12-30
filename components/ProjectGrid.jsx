@@ -9,7 +9,7 @@ export default function ProjectGrid() {
   return (
     <>
       <div className="chips" role="group" aria-label="Filter projects by type">{types.map((x) => <button key={x} aria-pressed={x === t} onClick={() => setT(x)}>{x}</button>)}</div>
-      <div className="grid2">{projects.filter((p) => t === 'All' || p.type === t).map((p) => <ProjectCard key={p.name} p={p} />)}</div>
+      <div className="works">{projects.filter((p) => t === 'All' || p.type === t).map((p) => <ProjectCard key={p.name} p={p} />)}</div>
     </>
   );
 }

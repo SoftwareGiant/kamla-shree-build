@@ -7,7 +7,7 @@ import './globals.css';
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], display: 'swap', variable: '--font' });
 
 export const metadata = { title: { default: 'Kamla Shree Build | Steel buildings and industrial systems', template: '%s | Kamla Shree Build' }, description: site.description };
-export const viewport = { themeColor: '#ffffff' };
+export const viewport = { themeColor: '#0b2538' };
 
 export default function RootLayout({ children }) {
   return (

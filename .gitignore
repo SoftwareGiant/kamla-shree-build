@@ -3,3 +3,6 @@ node_modules
 out
 .env*
 .DS_Store
+
+# Temporary reference photos (not ours): never commit or deploy
+public/images/temp
